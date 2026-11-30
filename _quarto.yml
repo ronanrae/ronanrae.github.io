@@ -10,6 +10,7 @@ website:
         text: Home
       - BBC Articles Project.qmd
       - Gun Statistics Analysis.qmd
+      - universities.qmd
 
 format:
   html:
