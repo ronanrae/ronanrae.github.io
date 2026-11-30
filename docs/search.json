@@ -1,16 +1,170 @@
 [
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "Gun Statistics Analysis.html",
+    "href": "Gun Statistics Analysis.html",
+    "title": "Geographic Gun Analysis",
     "section": "",
-    "text": "About this site\n\n1 + 1\n\n[1] 2"
+    "text": "Throughout this geographic analysis, I will explore state level data about gun usage and regulation. The data that will be used is compiled into the R package, poliscidata. The data set the will be used from this package is states, which contains 135 variables, but for the purposes of this project, only three will be used, including the state name.\nFor the mapping, two data sets, sf and state map_data will be used. The map_data will be used for static plots and sf will be used for the interactive plots. These are different methods to create state mondels to visualize data."
+  },
+  {
+    "objectID": "Gun Statistics Analysis.html#introduction",
+    "href": "Gun Statistics Analysis.html#introduction",
+    "title": "Mini Project 3",
+    "section": "",
+    "text": "Throughout this geographic analysis, I will explore state level data about gun usage and regulation. The data that will be used is compiled into the R package, poliscidata. The data set the will be used from this package is states, which contains 135 variables, but for the purposes of this project, only three will be used, including the state name.\nFor the mapping, two data sets, sf and state map_data will be used. The map_data will be used for static plots and sf will be used for the interactive plots. These are different methods to create state mondels to visualize data."
+  },
+  {
+    "objectID": "Gun Statistics Analysis.html#gun-murder-rate",
+    "href": "Gun Statistics Analysis.html#gun-murder-rate",
+    "title": "Mini Project 3",
+    "section": "",
+    "text": "To understand rates of gun violence, I will examine the rate of murder inflicted from guns using state level data.\n\n\n\n\n\n\n\nFigure 1: Plot of the US with the murder rate for each state. Darker States indicate a higher gun murder rate. Louisiana hass the highest gun murder rate.\n\n\n\n\nFrom the graph, the most noticeable state is Louisiana, which has the highest gun murder rate of 7.7. This means that 7.7 out of every 100,000 people were murdered by guns. Interestingly, the northern half of the US has a lower murder rate than states in the southern half of the United States. Minnesota has a gun murder rate of 1. The lowest number of gun deaths is Vermont with 0.3 deaths per 100,000 people."
+  },
+  {
+    "objectID": "Gun Statistics Analysis.html#gun-regulation",
+    "href": "Gun Statistics Analysis.html#gun-regulation",
+    "title": "Mini Project 3",
+    "section": "",
+    "text": "To explore the gun regulation in each state, I will examine how state gun regulations are ranked using the Brady Law Scale. The Brady Law Scale utilizes the Brady Handgun Prevention Act, which was enacted in 1993. These are baseline regulations for gun sales with requirements such as background checks. In this dataset, the statewide regulations are placed within thre categories, dictating how restrictuive the legistation is for buying a handgun.\n\n\n\n\n\n\n\n\n\n\n\nThe data mapping clearly shows how much legislation there is to control the sale of guns. The majority of coastal states such as Washington and Connecticut have more restrictive policies, whereas states Kansas and New Mexico have comparatively less regulation. An exception to this would be Colorado, with more legislation. These findings seem consistent with the political leaning of the state. States that are well known for traditionally electing democratic candidates have more or middle restrictiveness levels. Traditionally conservative states have less restrictive laws.\n\n\n\n\n\nNULL"
+  },
+  {
+    "objectID": "Gun Statistics Analysis.html#final-thoughts",
+    "href": "Gun Statistics Analysis.html#final-thoughts",
+    "title": "Mini Project 3",
+    "section": "",
+    "text": "Gun murder rates and gun regulation for each US state lends important information about differences in gun use and restriction for geographic areas. Interestingly, there does not seem to be a clear connection between the restrictiveness of gun legislation and the rate of murder. Though some states such Louisiana have high rates of murder and less gun buying restrictions, this is not true throughout all states.\n\n\nhttps://www.atf.gov/rules-and-regulations/laws-alcohol-tobacco-firearms-and-explosives/gun-control-act/brady-law\nhttps://www.rdocumentation.org/packages/poliscidata/versions/2.3.0/topics/states\nCode for this project is uploaded on Github https://github.com/ronanrae/ronanrae.github.io"
+  },
+  {
+    "objectID": "BBC Articles Project.html",
+    "href": "BBC Articles Project.html",
+    "title": "BBC Articles Project",
+    "section": "",
+    "text": "News outlets such as the BBC are reliable and comprehensive ways to stay up to date on current events happening around the world. Though news articles are extremely informative, many stray away from reading them because of their depressing nature. This is understandable, as it can be hard to start the day after reading about horrible atrocities around the world. That said, staying informed is extremely important. The term ignorance is bliss may feel true to some, but by understanding what is happening politically and socially, people can make more informed decisions. This is incredibly important during elections and to generally stop the spread of misinformation from unverified sources.\nThis blog-style project will use a dataset compiled by a user on Kaggle, Bhavik Jikadara. This dataset is a comprehensive list of news articles published by the BBC from March 7th, 2022, to July 3rd, 2024. The data includes the title, date published, a short description, and the link to the article. The data was compiled by scraping the BBC website, so the BBC website was the primary source for the dataset.\nUtilizing this information, I will seek to examine mood or sentiment in BBC news. Article titles can be a way to summarize what the story is about, but they are also a way to draw in the reader. For some, the title could be the thing that stops them from reading the contents, so it is important to analyze what a news title is conveying. These findings will help answer questions about how negative or positive the news actually is. I will also use the dataset to examine popular topics over the time period and the sentiment within them."
+  },
+  {
+    "objectID": "BBC Articles Project.html#introduction",
+    "href": "BBC Articles Project.html#introduction",
+    "title": "Mini Project 1",
+    "section": "",
+    "text": "News outlets such as the BBC are reliable and comprehensive ways to stay up to date on current events happening around the world. Though news articles are extremely informative, many stray away from reading them because of their depressing nature. This is understandable, as it can be hard to start the day after reading about horrible atrocities around the world. That said, staying informed is extremely important. The term ignorance is bliss may feel true to some, but by understanding what is happening politically and socially, people can make more informed decisions. This is incredibly important during elections and to generally stop the spread of misinformation from unverified sources.\nThis blog-style project will use a dataset compiled by a user on Kaggle, Bhavik Jikadara. This dataset is a comprehensive list of news articles published by the BBC from March 7th, 2022, to July 3rd, 2024. The data includes the title, date published, a short description, and the link to the article. The data was compiled by scraping the BBC website, so the BBC website was the primary source for the dataset.\nUtilizing this information, I will seek to examine mood or sentiment in BBC news. Article titles can be a way to summarize what the story is about, but they are also a way to draw in the reader. For some, the title could be the thing that stops them from reading the contents, so it is important to analyze what a news title is conveying. These findings will help answer questions about how negative or positive the news actually is. I will also use the dataset to examine popular topics over the time period and the sentiment within them."
+  },
+  {
+    "objectID": "BBC Articles Project.html#initial-findings",
+    "href": "BBC Articles Project.html#initial-findings",
+    "title": "Mini Project 1",
+    "section": "",
+    "text": "To focus my area of analysis, I examined common words throughout the news articles to recognize themes in how they were titled.\n\n\n\n\n\nFigure 1: Wordcloud of most common words used in the titles of articles in the dataset. The size of the word indicates the frequency. The four most common words are Ukraine, cup, world, and England.\n\n\n\n\nFrom this visualization, I was able to recognize common topics. The top 3 words are world, ukraine, and cup. World, man, win, and some others used most in titles make sense because they could be used throughout many different types of articles, but there were two that stuck out. The first was Ukraine because of the Ukraine war, which was steadily increasing in tension and violence in 2022. Additionally, the World Cup was in 2022, so it makes sense that this was referenced often.\n\n\n\nWith the most common words in mind, I began to explore the most common emotions the words in the article titles evoked.\n\n\n\n\n\nFigure 2: Barplot of the proportion of each sentitment in BBC article titles from 2022 to 2024. Fear is the most common emotion for all years.\n\n\n\n\nThe majority of the leading sentiments were negative emotions such as fear, anger, and sadness. The highest proportion of emotion-centered words were connected to fear, a universally negative emotion. Interestingly, the second-highest percentage of emotion-based words inspired feelings of trust, and there were other top feelings of joy. There were also listed emotions such as anticipation and surprise, which could lean either negatively or positively depending on the context. The proportions of the emotions brought up by words in the title do not have any significant change from year to year."
+  },
+  {
+    "objectID": "BBC Articles Project.html#ukraine-articles",
+    "href": "BBC Articles Project.html#ukraine-articles",
+    "title": "Mini Project 1",
+    "section": "",
+    "text": "To begin examining news output about Ukraine, I first observed the quantity of articles pertaining to the subject.\n\n\n\n\n\nFigure 3: Barplot showing the number of BBC article titles about Ukraine overtime. The most articles are published in 2022 and the least articles are published in 2024.\n\n\n\n\nThis visualization shows a drastic decrease in articles about the war in Ukraine from 2022 to 2024. This is especially interesting as the dataset began partway through 2022, but also the war picked up intensity several months before the earliest dataset article.\nNote: I don’t want to ignore the fact that this has been present for much longer, but 2022 marked the most recent major escalation.\n\n\n\nThen, I began to examine the overall positive and negative sentiments of these articles, keeping in mind the decrease in frequency over the years.\n\n\n\n\n\nFigure 4: Barplot of overall sentiment of articles about Ukraine overstime. Each line represents 20 articles. The majority of articles are negative, but 2022 has the most highly negative articles.\n\n\n\n\n\n\n# A tibble: 1 × 1\n  mean_sentiment\n           &lt;dbl&gt;\n1         -0.773\n\n\nThe bar chart visualizes the general sentiment or mood of the articles. Though there are many articles, it is clear that the majority of articles are overall negative. There is a clear trend indicating that there were more negative than positive words in the title. This is further supported by the mean sentiment score for all articles about Ukraine. Thus, there are, on average .8 more negative words in a title from an article about the Ukraine War from the BBC. Interestingly, as time passes, fewer articles are written about the conflict, but they do not become any more positive.\nThough this is not surprising since wars are generally a negative thing (for good reason!), it does mean that when a reader was browsing articles, they were likely to see negative headlines due to the frequency of articles focusing on the war in Ukraine."
+  },
+  {
+    "objectID": "BBC Articles Project.html#world-cup",
+    "href": "BBC Articles Project.html#world-cup",
+    "title": "Mini Project 1",
+    "section": "",
+    "text": "The World Cup is a positive and unifying sporting tournament, and one of the most common subjects of BBC articles. Since the connotation of sporting news is subjective based on the team a reader is rooting for, I began to observe what common negative or positive words were often used in article titles instead of trying to compile an overall score.\n\n\n\n\n\nFigure 5: Barchart of the most commonly used positive and negative words in football World Cup related titles. penalty is the most common negative word and win is the most common positive word.\n\n\n\n\nThere is a wide variety of verbiage used in World Cup article titles. The most common positive word is win, whereas lose and loss are the fourth and fifth most common negative words. This is interesting because for every winner, there is a loser. This means the articles are framed more often to positively emphasize the winners of a match instead of the losers. Additionally, penalty is marked as the most widely used negative word, but in this case, it may not always be a negative thing. A penalty kick can make or break a soccer game for football teams, so like much else, it must be understood in context."
+  },
+  {
+    "objectID": "BBC Articles Project.html#final-thoughts",
+    "href": "BBC Articles Project.html#final-thoughts",
+    "title": "Mini Project 1",
+    "section": "",
+    "text": "Overall, there is a tendency towards negative article titles from the BBC. Common issues brought up are war and feelings of fear. This makes sense because of the escalation of the Ukraine war in 2022, which was reported on extremely negatively. Some topics such as the World Cup, another common article type, had much more positive framing.\nThough heavy political themes can be much more negative than lighthearted sports subject matter, the news has a wide breadth of subjects and evokes emotions to fit many readers.\n\n\nCode for This project is included on my GitHub https://github.com/ronanrae/ronanrae.github.io"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "ronanrae.github.io",
+    "title": "Ronan Jenkins",
     "section": "",
-    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites.\n\n1 + 1\n\n[1] 2"
+    "text": "Hello! My name is Ronan, and I’m a current junior at St. Olaf College in Northfield, Minnesota. I’m double majoring in Statistics & Data Science and Quantitative Economics. At school, I am apart of several academic and service clubs as well as ballroom dancing. Outside of school, I enjoys hiking, camping, reading, and watching movies! Take a look at my site to see some of the work I’ve done :)"
+  },
+  {
+    "objectID": "Gun Statistics Analysis.html#static-plot",
+    "href": "Gun Statistics Analysis.html#static-plot",
+    "title": "Geographic Gun Analysis",
+    "section": "Static Plot",
+    "text": "Static Plot\n\n\n\n\n\nFigure 1: Plot of the US with the murder rate for each state. Darker States indicate a higher gun murder rate. Louisiana hass the highest gun murder rate.\n\n\n\n\nFrom the graph, the most noticeable state is Louisiana, which has the highest gun murder rate of 7.7. This means that 7.7 out of every 100,000 people were murdered by guns. Interestingly, the northern half of the US has a lower murder rate than states in the southern half of the United States. Minnesota has a gun murder rate of 1. The lowest number of gun deaths is Vermont with 0.3 deaths per 100,000 people."
+  },
+  {
+    "objectID": "Gun Statistics Analysis.html#interactive-plot",
+    "href": "Gun Statistics Analysis.html#interactive-plot",
+    "title": "Geographic Gun Analysis",
+    "section": "Interactive Plot",
+    "text": "Interactive Plot"
+  },
+  {
+    "objectID": "Gun Statistics Analysis.html#static-plot-1",
+    "href": "Gun Statistics Analysis.html#static-plot-1",
+    "title": "Geographic Gun Analysis",
+    "section": "Static Plot",
+    "text": "Static Plot\n\n\n\n\n\n\n\n\n\nThe data mapping clearly shows how much legislation there is to control the sale of guns. The majority of coastal states such as Washington and Connecticut have more restrictive policies, whereas states Kansas and New Mexico have comparatively less regulation. An exception to this would be Colorado, with more legislation. These findings seem consistent with the political leaning of the state. States that are well known for traditionally electing democratic candidates have more or middle restrictiveness levels. Traditionally conservative states have less restrictive laws."
+  },
+  {
+    "objectID": "Gun Statistics Analysis.html#interactive-plot-1",
+    "href": "Gun Statistics Analysis.html#interactive-plot-1",
+    "title": "Geographic Gun Analysis",
+    "section": "Interactive Plot",
+    "text": "Interactive Plot\n\n\nNULL"
+  },
+  {
+    "objectID": "Gun Statistics Analysis.html#resources",
+    "href": "Gun Statistics Analysis.html#resources",
+    "title": "Geographic Gun Analysis",
+    "section": "Resources",
+    "text": "Resources\nhttps://www.atf.gov/rules-and-regulations/laws-alcohol-tobacco-firearms-and-explosives/gun-control-act/brady-law\nhttps://www.rdocumentation.org/packages/poliscidata/versions/2.3.0/topics/states\nCode for this project is uploaded on Github https://github.com/ronanrae/ronanrae.github.io"
+  },
+  {
+    "objectID": "BBC Articles Project.html#common-words",
+    "href": "BBC Articles Project.html#common-words",
+    "title": "BBC Articles Project",
+    "section": "Common Words",
+    "text": "Common Words\nTo focus my area of analysis, I examined common words throughout the news articles to recognize themes in how they were titled.\n\n\n\n\n\nFigure 1: Wordcloud of most common words used in the titles of articles in the dataset. The size of the word indicates the frequency. The four most common words are Ukraine, cup, world, and England.\n\n\n\n\nFrom this visualization, I was able to recognize common topics. The top 3 words are world, ukraine, and cup. World, man, win, and some others used most in titles make sense because they could be used throughout many different types of articles, but there were two that stuck out. The first was Ukraine because of the Ukraine war, which was steadily increasing in tension and violence in 2022. Additionally, the World Cup was in 2022, so it makes sense that this was referenced often."
+  },
+  {
+    "objectID": "BBC Articles Project.html#emotional-sentiment",
+    "href": "BBC Articles Project.html#emotional-sentiment",
+    "title": "BBC Articles Project",
+    "section": "Emotional Sentiment",
+    "text": "Emotional Sentiment\nWith the most common words in mind, I began to explore the most common emotions the words in the article titles evoked.\n\n\n\n\n\nFigure 2: Barplot of the proportion of each sentitment in BBC article titles from 2022 to 2024. Fear is the most common emotion for all years.\n\n\n\n\nThe majority of the leading sentiments were negative emotions such as fear, anger, and sadness. The highest proportion of emotion-centered words were connected to fear, a universally negative emotion. Interestingly, the second-highest percentage of emotion-based words inspired feelings of trust, and there were other top feelings of joy. There were also listed emotions such as anticipation and surprise, which could lean either negatively or positively depending on the context. The proportions of the emotions brought up by words in the title do not have any significant change from year to year."
+  },
+  {
+    "objectID": "BBC Articles Project.html#article-frequency",
+    "href": "BBC Articles Project.html#article-frequency",
+    "title": "BBC Articles Project",
+    "section": "Article Frequency",
+    "text": "Article Frequency\nTo begin examining news output about Ukraine, I first observed the quantity of articles pertaining to the subject.\n\n\n\n\n\nFigure 3: Barplot showing the number of BBC article titles about Ukraine overtime. The most articles are published in 2022 and the least articles are published in 2024.\n\n\n\n\nThis visualization shows a drastic decrease in articles about the war in Ukraine from 2022 to 2024. This is especially interesting as the dataset began partway through 2022, but also the war picked up intensity several months before the earliest dataset article.\nNote: I don’t want to ignore the fact that this has been present for much longer, but 2022 marked the most recent major escalation."
+  },
+  {
+    "objectID": "BBC Articles Project.html#article-sentiment",
+    "href": "BBC Articles Project.html#article-sentiment",
+    "title": "BBC Articles Project",
+    "section": "Article Sentiment",
+    "text": "Article Sentiment\nThen, I began to examine the overall positive and negative sentiments of these articles, keeping in mind the decrease in frequency over the years.\n\n\n\n\n\nFigure 4: Barplot of overall sentiment of articles about Ukraine overstime. Each line represents 20 articles. The majority of articles are negative, but 2022 has the most highly negative articles.\n\n\n\n\n\n\n# A tibble: 1 × 1\n  mean_sentiment\n           &lt;dbl&gt;\n1         -0.773\n\n\nThe bar chart visualizes the general sentiment or mood of the articles. Though there are many articles, it is clear that the majority of articles are overall negative. There is a clear trend indicating that there were more negative than positive words in the title. This is further supported by the mean sentiment score for all articles about Ukraine. Thus, there are, on average .8 more negative words in a title from an article about the Ukraine War from the BBC. Interestingly, as time passes, fewer articles are written about the conflict, but they do not become any more positive.\nThough this is not surprising since wars are generally a negative thing (for good reason!), it does mean that when a reader was browsing articles, they were likely to see negative headlines due to the frequency of articles focusing on the war in Ukraine."
+  },
+  {
+    "objectID": "BBC Articles Project.html#negative-and-positive-verbiage",
+    "href": "BBC Articles Project.html#negative-and-positive-verbiage",
+    "title": "BBC Articles Project",
+    "section": "Negative and Positive Verbiage",
+    "text": "Negative and Positive Verbiage\nThe World Cup is a positive and unifying sporting tournament, and one of the most common subjects of BBC articles. Since the connotation of sporting news is subjective based on the team a reader is rooting for, I began to observe what common negative or positive words were often used in article titles instead of trying to compile an overall score.\n\n\n\n\n\nFigure 5: Barchart of the most commonly used positive and negative words in football World Cup related titles. penalty is the most common negative word and win is the most common positive word.\n\n\n\n\nThere is a wide variety of verbiage used in World Cup article titles. The most common positive word is win, whereas lose and loss are the fourth and fifth most common negative words. This is interesting because for every winner, there is a loser. This means the articles are framed more often to positively emphasize the winners of a match instead of the losers. Additionally, penalty is marked as the most widely used negative word, but in this case, it may not always be a negative thing. A penalty kick can make or break a soccer game for football teams, so like much else, it must be understood in context."
+  },
+  {
+    "objectID": "BBC Articles Project.html#code-note",
+    "href": "BBC Articles Project.html#code-note",
+    "title": "BBC Articles Project",
+    "section": "Code Note",
+    "text": "Code Note\nCode for This project is included on my GitHub https://github.com/ronanrae/ronanrae.github.io"
+  },
+  {
+    "objectID": "BBC Articles Project.html#resources",
+    "href": "BBC Articles Project.html#resources",
+    "title": "BBC Articles Project",
+    "section": "Resources",
+    "text": "Resources\nhttps://www.kaggle.com/datasets/bhavikjikadara/bbc-news-articles\nCode for This project is included on my GitHub https://github.com/ronanrae/ronanrae.github.io"
   }
 ]
