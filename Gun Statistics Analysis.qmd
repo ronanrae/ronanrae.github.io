@@ -124,7 +124,7 @@ To understand rates of gun violence, I will examine the rate of murder inflicted
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "Figure 1: Plot of the US with the murder rate for each state. Darker States indicate a higher gun murder rate. Louisiana hass the highest gun murder rate."
+#| fig-cap: "Figure 1: Plot of the US with the murder rate for each state. The data was complied into the R package, polisci data. The specific dataset used was states and the variable int his plot is gun_murder10. This variable indicated the number of people murdered by guns per 100,000 people in 2010. Darker States indicate a higher gun murder rate and lighter states have a lower rate. Louisiana hass the highest gun murder rate of every contiguous US State."
 # use the polygon set for a static numeric plot
 
 polisci_polygon |>
@@ -206,7 +206,7 @@ To explore the gun regulation in each state, I will examine how state gun regula
 #| echo: false
 #| message: false
 #| warning: false
-#| fig_cap: "Figure 3: This visualization is a static plot showing the restrictiveness of gun regulation in 2011 for each state. There are three categories: less, middle, or more restrictive. Minnesota has a middle restrictiveness level."
+#| fig-cap: "Figure 3: This visualization is a static plot showing the restrictiveness of gun regulation in 2011 for each state.The data was complied into the R package, poliscidata. The specific dataset used was states and the variable int his plot is gun_rank3. There are three categories: less, middle, or more restrictive. These indicate the amount of regulation the state has for the purchasing and selling of guns. The three larger categories are normalized from a ranking of all 50 US States. Minnesota has a middle restrictiveness level."
 
 # use the polygon set for a static categorical plot
 polisci_polygon |>
@@ -294,6 +294,7 @@ Gun murder rates and gun regulation for each US state lends important informatio
 <https://www.atf.gov/rules-and-regulations/laws-alcohol-tobacco-firearms-and-explosives/gun-control-act/brady-law>
 
 <https://www.rdocumentation.org/packages/poliscidata/versions/2.3.0/topics/states>
+
 
 Code for this project is uploaded on Github 
 <https://github.com/ronanrae/ronanrae.github.io>

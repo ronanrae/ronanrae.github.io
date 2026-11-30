@@ -14,8 +14,10 @@ library(forcats)
 library(ggplot2)
 library(maps)
 
+#read in pre-existing dataset
 my_data <- read_csv("US_Top_50_Universities_2026.csv")
 
+#create tribble for geographic analysis
 university_locations <- tribble(
   ~University_Name,                              ~long,       ~lat,
   "Massachusetts Institute of Technology (MIT)", -71.0920,   42.3600,
@@ -107,6 +109,7 @@ Colleges often flaunt their age as a point of pride. It is used to reinforce a s
 #| fig-cap: "Figure 1: This density plot shows the years founded of the top 50 private and public universities. The data was collected from the 2026 Forbes report of the current top universities. The 50 colleges included are those ranked 1 through 50 in the article. The school publishes the year founded, and the university type is publicly available information from the university."
 #| fig-alt: "This density plot visualizes the relationship between the years founded of public and private universities. Year founded is on the x-axis and ranges from 1600 to 2000. Density is on the y-axis and ranges from 0 to 0.01. The types of universities are public and private, and each has its own density line. The private university line is black, and the public university line is orange. Public universities range from 1789 to 1965. Private universities range from 1636 to 1946. The plot shows a positive trend with the density peaking at 1850 and then decreasing. Public universities were founded later than the early private universities, but the density is higher than that of private universities from around 1850 to 2000."
 
+# density plor of creation of private and public universities overtime
 my_data |>
   select(Founded_Year, Institution_Type) |>
   ggplot(aes(x = Founded_Year, col = Institution_Type)) +
@@ -136,9 +139,10 @@ When looking for a college, location is a large factor students will consider. W
 #| fig-cap: "Figure 2: This visualization depicts the location of the top 50 universities in the United States on a USA map. The data was collected from the 2026 Forbes report of the current top universities. The 50 colleges included are those ranked 1 through 50 in the article based on metrics collected from the Department of Education's College Scorecard and the Integrated Postsecondary Education Data System. The longitude and latitude was collected from college websites and google.com."
 #| fig-alt: "This visualization shows the location of top 50 uuniversities in the United states. The x axis is the Longitude and ranges from -130 to -60. The y axis is the Latitude and ranges form 25 to 50. Overlayed onto the graph, is the image of the United States with black lines and each state filled with light grey. The longitude and latitude of the colleges is marked with a blue dot. This is the location of the universitiy if it were placed on a US map. This shows the distrobution of the universities. There is a high concentration of universities on the east coast and in California. Notably, there are no top 50 universities in much of the midwest and south."
 
+#use the state dataset from map polygon
 usa_map <- map_data("state")
 
-
+# create static plot of us universities
 my_data |>
   left_join(university_locations) |>
   ggplot() +
@@ -168,6 +172,8 @@ Though the location and age of a school are factors to consider, prestigious sch
 #| fig-cap: "Figure 3: From this linear regression, we see that there is a negative relationship between the national ranking of the top 50 universities and the employment rate 1 year after graduation. The data was collected from the 2026 Forbes report of the current top universities. The 50 colleges included are those ranked 1 through 50 in the article based on metrics collected from the Department of Education's College Scorecard and the Integrated Postsecondary Education Data System. The employment rate and university type are publicly available from the universities."
 #| fig-alt: "The scatterplot shows the relationship between the national ranking of the university and the employment rate for students 1 year after graduation. National Rank is on the x-axis and ranges from 1 to 50. The employment rate ranges from 80 to 100%. The data is also separated by University Type (public or private), with each having its own regression line. Public universities are plotted on the x-axis from 5 to 50 and have employment rates ranging from 81.9 to 91.4 percent. Private universities have rankings from 1 to 49 and employment rates ranging from 84.4 to 97.8 percent. There is a moderate negative relationship between national rank and employment rate. Both regression lines are negatively sloped, though public universities have a slightly steeper slope. The regression line for private universities is above that for public universities. Thus, private universities have higher graduation employment rates."
 
+#scatterplot of employment rate and rank of college
+# separated for private and public schools by color
 my_data |>
   group_by(Institution_Type) |>
 ggplot( aes(x = National_Rank, y = Employment_Rate, color = Institution_Type)) +
@@ -195,6 +201,7 @@ Many other metrics, in addition to graduation employment rates, are crucial to f
 #| fig-cap: "Figure 4: From this barplot, we see variation between the mean research scores in the highest-scoring 20 states. The data was collected from the 2026 Forbes report of the current top universities. The 50 colleges included are those ranked 1 through 50 in the article. The research score is a continuous numeric score from 1 to 100 that indicates a university's research impact, based on citations and outputs. The data was compiled by a user on Kaggle.com."
 #| fig-alt: "This barplot shows the relationship between the state a top 50 university is in and the mean research score of the universities within each state. The states represented have the highest 20 mean research scores. State is on the x axis, and the mean research score (1-100 is on the y axis. The mean research scores range from 70 to 99. The left side of the figure has the lowest mean research score, and the scores increase along the x-axis, with the highest mean research score being on the right. There is a clear difference between the lowest research score within the top 20 states and the highest. This plot shows a clear difference in research impacts."
 
+#barplot of the mean research score of the top 20 states witht eh ighest mean research score for all schools.
 my_data |>
   group_by(State) |>
   summarize(number = n(),
