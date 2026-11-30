@@ -1,0 +1,290 @@
+---
+title: "BBC Articles Project"
+editor_options: 
+  chunk_output_type: console
+---
+```{r}
+#| include: FALSE
+
+library(tidyverse)
+library(tidytext)
+library(textdata)
+library(wordcloud)
+library(wordcloud2)
+library(viridis)
+library(ggthemes)
+library(gutenbergr)
+library(rvest)
+library(httr)
+library(lubridate)
+
+```
+ 
+```{r}
+#| include: FALSE
+library(readr)
+
+bbc_news <- read_csv("~/RStudio/Test/bbc_news.csv")
+
+```
+
+```{r}
+#| include: FALSE
+bbc_news_date <- bbc_news |>
+  mutate(pubDate = str_extract(pubDate, "^.{16}")) |> #str_ and regular expression
+  mutate(pub_date = dmy(pubDate),
+         year = str_sub(pub_date, start = 1, end = 4 )) |>  #str expression
+  select(-pubDate)
+
+```
+
+```{r}
+#| include: FALSE
+tidy_bbc <- bbc_news_date |>
+  select(year, title) |>
+  mutate(line = row_number()) |>
+  unnest_tokens(word, title, token = "words") 
+smart_stopwords <- get_stopwords(source = "smart")
+```
+
+```{r}
+#| include: FALSE
+affinn_sentiments <- get_sentiments(lexicon = "afinn")
+nrc_sentiments <- get_sentiments(lexicon = "nrc")
+bing_sentiments <- get_sentiments(lexicon = "bing")
+```
+
+```{r}
+#| include: FALSE
+bbc_news_Ukraine <-bbc_news_date |>
+  filter(str_detect(title, "Ukraine")) #str_expression
+```
+
+```{r}
+#| include: FALSE
+tidy_bbc_ukraine <- bbc_news_Ukraine |>
+  select(year, title) |>
+  mutate(line = row_number()) |>
+  unnest_tokens(word, title, token = "words") 
+smart_stopwords <- get_stopwords(source = "smart")
+```
+
+```{r}
+#| include: FALSE
+bbc_news_wc <- bbc_news_date |>
+  filter(str_detect(title, "[Ww]orld.*[Cc]up")) # Str and regular expression
+```
+
+```{r}
+#| include: FALSE
+tidy_bbc_wc <- bbc_news_wc |>
+  select(year, title) |>
+  mutate(line = row_number()) |>
+  unnest_tokens(word, title, token = "words") 
+smart_stopwords <- get_stopwords(source = "smart")
+```
+
+
+# Introduction
+
+
+News outlets such as the BBC are reliable and comprehensive ways to stay up to date on current events happening around the world. Though news articles are extremely informative, many stray away from reading them because of their depressing nature. This is understandable, as it can be hard to start the day after reading about horrible atrocities around the world. That said, staying informed is extremely important. The term ignorance is bliss may feel true to some, but by understanding what is happening politically and socially, people can make more informed decisions. This is incredibly important during elections and to generally stop the spread of misinformation from unverified sources.
+
+This blog-style project will use a dataset compiled by a user on Kaggle, Bhavik Jikadara. This dataset is a comprehensive list of news articles published by the BBC from March 7th, 2022, to July 3rd, 2024. The data includes the title, date published, a short description, and the link to the article. The data was compiled by scraping the BBC website, so the BBC website was the primary source for the dataset.
+
+Utilizing this information, I will seek to examine mood or sentiment in BBC news. Article titles can be a way to summarize what the story is about, but they are also a way to draw in the reader. For some, the title could be the thing that stops them from reading the contents, so it is important to analyze what a news title is conveying. These findings will help answer questions about how negative or positive the news actually is. I will also use the dataset to examine popular topics over the time period and the sentiment within them.
+
+# Initial Findings
+
+
+## Common Words
+
+To focus my area of analysis, I examined common words throughout the news articles to recognize themes in how they were titled.
+
+```{r}
+#| echo: FALSE
+#| message: FALSE
+#| warning: FALSE 
+#| fig-cap: "Figure 1: Wordcloud of most common words used in the titles of articles in the dataset. The size of the word indicates the frequency. The four most common words are Ukraine, cup, world, and England."
+words <- tidy_bbc |>
+  anti_join(stop_words) |>
+  count(word) |>
+  filter(word != "NA",
+         str_detect(word, "[^\\d]")) |>  # str and regular expression
+  arrange(desc(n))
+
+wordcloud(
+  words = words$word, 
+  freq = words$n, 
+  max.words = 100, 
+  random.order = FALSE, 
+  rot.per = 0.35,
+  scale = c(3.5, 0.25),
+  colors = viridis(6)
+  ) 
+```
+
+From this visualization, I was able to recognize common topics. The top 3 words are world, ukraine, and cup. World, man, win, and some others used most in titles make sense because they could be used throughout many different types of articles, but there were two that stuck out. The first was Ukraine because of the Ukraine war, which was steadily increasing in tension and violence in 2022. Additionally, the World Cup was in 2022, so it makes sense that this was referenced often. 
+
+## Emotional Sentiment
+
+With the most common words in mind, I began to explore the most common emotions the words in the article titles evoked.
+
+```{r}
+#| echo: FALSE
+#| message: FALSE
+#| fig-alt: "This visualization is a barchart about most common emotions associated to Title words. The x-axis and the y-axis are flipped, so emotion is the x variable but it is viusalized on the left side. The proportion of the times the emotion is referenced is the y variable and is visualized along the bootom of the plot. The emotion is a categorical value ordered from most to least. The highest proportion is feas, then trust, anger, sadness, anticipation, joy, surprise, and at least is discust. The sentiment propotion is a numerical value ranging from 0.06 to 0.20. The plot is faceted( separated) by year ranging form 2022 to 2024, but there is not a significant difference in proportion between years. The graph shows that fear is the most common evoked emotion and discust is the least."
+#| fig-cap: "Figure 2: Barplot of the proportion of each sentitment in BBC article titles from 2022 to 2024. Fear is the most common emotion for all years."
+
+tidy_bbc |>
+  anti_join(stop_words) |>
+  inner_join(nrc_sentiments, relationship = "many-to-many") |>
+  filter(year >= 2022) |>
+  filter(!str_detect(sentiment, "^(positive|negative)$")) |> #str and regular expression
+  count(year, sentiment) |>
+  group_by(year) |>
+  mutate(
+    total_words = sum(n),
+    prop_nrc = n / total_words
+  ) |>
+  ungroup() |>
+  mutate(sentiment = fct_reorder(sentiment, prop_nrc)) |>
+  
+  ggplot(aes(sentiment, prop_nrc, fill = sentiment) ) +
+geom_col() +
+facet_wrap(~year) +
+labs(title = "NRC Sentiment in BBC Article Titles",
+x = "Emotion",
+y = "Sentiment Proportion"
+) +
+theme(axis.text.x = element_blank()) +
+theme_minimal() +
+scale_fill_viridis_d() +
+theme(legend.position = "none") +
+coord_flip()
+  
+```
+
+The majority of the leading sentiments were negative emotions such as fear, anger, and sadness. The highest proportion of emotion-centered words were connected to fear, a universally negative emotion. Interestingly, the second-highest percentage of emotion-based words inspired feelings of trust, and there were other top feelings of joy. There were also listed emotions such as anticipation and surprise, which could lean either negatively or positively depending on the context. The proportions of the emotions brought up by words in the title do not have any significant change from year to year.
+
+# Ukraine Articles
+
+
+## Article Frequency
+
+To begin examining news output about Ukraine, I first observed the quantity of articles pertaining to the subject.
+
+```{r}
+#| echo: FALSE
+#| message: FALSE
+#| fig-alt: "This plot is a bar chart showing the number of articles published by BBC about Ukraine form March 2022 to July 2024. On the x axis is the year the article was publsied and on the y axis is the nuber of articles published. The year the article is published ranges from 2022 to 2024 and the number of articles ranges from 1100 to 125. In 2022, the most articles about the topic were released and in 2024, the least articles about Ukraine were released. It is important to not that the complete years of 2022 and 2024 were not collected, but there is still a significant difference between number of articles written in 2022 verus later years."
+#| fig-cap: "Figure 3: Barplot showing the number of BBC article titles about Ukraine overtime. The most articles are published in 2022 and the least articles are published in 2024."
+ 
+bbc_news_Ukraine |>
+  ggplot(aes(x = year, fill = year)) +
+  geom_bar() +
+  labs(
+    title = "Number off BBC Articles About Ukraine ",
+    subtitle = "From March 2022 to July 2024",
+    x = "Year Published",
+    y = "Number of Articles"
+  ) +
+  scale_fill_viridis_d() +
+  theme_minimal() +
+  theme(legend.position = "none") 
+  
+```
+
+This visualization shows a drastic decrease in articles about the war in Ukraine from 2022 to 2024. This is especially interesting as the dataset began partway through 2022, but also the war picked up intensity several months before the earliest dataset article. 
+
+Note: I don't want to ignore the fact that this has been present for much longer, but 2022 marked the most recent major escalation.
+
+## Article Sentiment
+
+Then, I began to examine the overall positive and negative sentiments of these articles, keeping in mind the decrease in frequency over the years.
+
+```{r}
+#| echo: FALSE
+#| message: FALSE
+#| fig-cap: "Figure 4: Barplot of overall sentiment of articles about Ukraine overstime. Each line represents 20 articles. The majority of articles are negative, but 2022 has the most highly negative articles."
+
+tidy_bbc_ukraine |>
+  inner_join(bing_sentiments, by = "word") |>
+  count(year, index = line %/% 20, sentiment) |>
+  arrange(year) |>
+  pivot_wider(names_from = sentiment, values_from = n, values_fill = 0) |>
+  mutate(sentiment = positive - negative) |>
+  ggplot(aes(x = index, y = sentiment, fill = year)) +
+    geom_col(show.legend = FALSE, width = 0.9) +
+    facet_wrap(~year, ncol = 2, scales = "free_x") +
+  labs(
+    title = "Sentiment of Title Words used in Articles about Ukraine",
+    x = "Article",
+    y = "Overall Sentiment of Article"
+  ) +
+  theme_minimal() +
+  scale_fill_viridis_d()
+```
+
+```{r}
+#| echo: FALSE
+#| message: FALSE
+
+tidy_bbc_ukraine |>
+  inner_join(bing_sentiments) |>
+  count(line, sentiment) |>
+  pivot_wider(names_from = sentiment, values_from = n, values_fill = 0) |>
+  mutate(sentiment = positive - negative) |>
+  summarize(mean_sentiment = mean(sentiment))
+```
+
+The bar chart visualizes the general sentiment or mood of the articles. Though there are many articles, it is clear that the majority of articles are overall negative. There is a clear trend indicating that there were more negative than positive words in the title. This is further supported by the mean sentiment score for all articles about Ukraine. Thus, there are, on average .8 more negative words in a title from an article about the Ukraine War from the BBC. Interestingly, as time passes, fewer articles are written about the conflict, but they do not become any more positive.
+
+Though this is not surprising since wars are generally a negative thing (for good reason!), it does mean that when a reader was browsing articles, they were likely to see negative headlines due to the frequency of articles focusing on the war in Ukraine.
+
+# World Cup
+
+
+## Negative and Positive Verbiage
+
+The World Cup is a positive and unifying sporting tournament, and one of the most common subjects of BBC articles. Since the connotation of sporting news is subjective based on the team a reader is rooting for, I began to observe what common negative or positive words were often used in article titles instead of trying to compile an overall score.
+
+```{r}
+#| echo: FALSE
+#| message: FALSE
+#| warning: FALSE 
+#| fig-cap: "Figure 5: Barchart of the most commonly used positive and negative words in football World Cup related titles. penalty is the most common negative word and win is the most common positive word."
+tidy_bbc_wc |>
+  inner_join(bing_sentiments) |>
+  count(sentiment, word, sort = TRUE) |>
+  group_by(sentiment) |>
+  slice_max(n, n = 10) |>
+  ungroup() |>
+  ggplot(aes(x = fct_reorder(word, n), y = n, fill = sentiment)) +
+    geom_col() +  
+    coord_flip() +
+    facet_wrap(~ sentiment, scales = "free") +
+  theme_minimal() +
+  labs(title = "Most Common Negative and Positive Title Words",
+       subtitle = "World Cup Titles March 2022 to July 2024",
+       y = "Number of Times Used",
+       x = "Word") +
+  theme(legend.position = "none") +
+  scale_fill_viridis_d() 
+```
+
+There is a wide variety of verbiage used in World Cup article titles. The most common positive word is win, whereas lose and loss are the fourth and fifth most common negative words. This is interesting because for every winner, there is a loser. This means the articles are framed more often to positively emphasize the winners of a match instead of the losers. Additionally, penalty is marked as the most widely used negative word, but in this case, it may not always be a negative thing. A penalty kick can make or break a soccer game for football teams, so like much else, it must be understood in context.
+
+# Final Thoughts
+
+
+Overall, there is a tendency towards negative article titles from the BBC. Common issues brought up are war and feelings of fear. This makes sense because of the escalation of the Ukraine war in 2022, which was reported on extremely negatively. Some topics such as the World Cup, another common article type, had much more positive framing.
+
+Though heavy political themes can be much more negative than lighthearted sports subject matter, the news has a wide breadth of subjects and evokes emotions to fit many readers. 
+
+## Resources
+
+<https://www.kaggle.com/datasets/bhavikjikadara/bbc-news-articles>
+
+Code for This project is included on my GitHub 
+<https://github.com/ronanrae/ronanrae.github.io>
