@@ -105,7 +105,8 @@ To focus my area of analysis, I examined common words throughout the news articl
 #| echo: FALSE
 #| message: FALSE
 #| warning: FALSE 
-#| fig-cap: "Figure 1: Wordcloud of most common words used in the titles of articles in the dataset. The size of the word indicates the frequency. The four most common words are Ukraine, cup, world, and England."
+#| fig-cap: "Figure 1: Word cloud of the most common words used in the titles of articles in the dataset. The size of the word indicates its frequency. The four most common words are Ukraine, cup, world, and England."
+
 words <- tidy_bbc |>
   anti_join(stop_words) |>
   count(word) |>
@@ -134,7 +135,8 @@ With the most common words in mind, I began to explore the most common emotions 
 #| echo: FALSE
 #| message: FALSE
 #| fig-alt: "This visualization is a barchart about most common emotions associated to Title words. The x-axis and the y-axis are flipped, so emotion is the x variable but it is viusalized on the left side. The proportion of the times the emotion is referenced is the y variable and is visualized along the bootom of the plot. The emotion is a categorical value ordered from most to least. The highest proportion is feas, then trust, anger, sadness, anticipation, joy, surprise, and at least is discust. The sentiment propotion is a numerical value ranging from 0.06 to 0.20. The plot is faceted( separated) by year ranging form 2022 to 2024, but there is not a significant difference in proportion between years. The graph shows that fear is the most common evoked emotion and discust is the least."
-#| fig-cap: "Figure 2: Barplot of the proportion of each sentitment in BBC article titles from 2022 to 2024. Fear is the most common emotion for all years."
+#| fig-cap: "Figure 2: Bar plot of the proportion of each sentiment in BBC article titles from 2022 to 2024. Fear is the most common emotion for all years."
+
 
 tidy_bbc |>
   anti_join(stop_words) |>
@@ -178,7 +180,8 @@ To begin examining news output about Ukraine, I first observed the quantity of a
 #| echo: FALSE
 #| message: FALSE
 #| fig-alt: "This plot is a bar chart showing the number of articles published by BBC about Ukraine form March 2022 to July 2024. On the x axis is the year the article was publsied and on the y axis is the nuber of articles published. The year the article is published ranges from 2022 to 2024 and the number of articles ranges from 1100 to 125. In 2022, the most articles about the topic were released and in 2024, the least articles about Ukraine were released. It is important to not that the complete years of 2022 and 2024 were not collected, but there is still a significant difference between number of articles written in 2022 verus later years."
-#| fig-cap: "Figure 3: Barplot showing the number of BBC article titles about Ukraine overtime. The most articles are published in 2022 and the least articles are published in 2024."
+#| fig-cap: "Figure 3: Bar plot showing the number of BBC article titles about Ukraine over time. The most articles were published in 2022, and the fewest articles were published in 2024."
+
  
 bbc_news_Ukraine |>
   ggplot(aes(x = year, fill = year)) +
@@ -206,7 +209,7 @@ Then, I began to examine the overall positive and negative sentiments of these a
 ```{r}
 #| echo: FALSE
 #| message: FALSE
-#| fig-cap: "Figure 4: Barplot of overall sentiment of articles about Ukraine overstime. Each line represents 20 articles. The majority of articles are negative, but 2022 has the most highly negative articles."
+#| fig-cap: "Figure 4: Bar plot of overall sentiment of articles about Ukraine over time. Each line represents 20 articles. The majority of articles are negative, but 2022 has the most highly negative articles."
 
 tidy_bbc_ukraine |>
   inner_join(bing_sentiments, by = "word") |>
@@ -253,7 +256,8 @@ The World Cup is a positive and unifying sporting tournament, and one of the mos
 #| echo: FALSE
 #| message: FALSE
 #| warning: FALSE 
-#| fig-cap: "Figure 5: Barchart of the most commonly used positive and negative words in football World Cup related titles. penalty is the most common negative word and win is the most common positive word."
+#| fig-cap: "Figure 5: Bar chart of the most commonly used positive and negative words in football World Cup-related titles. Penalty is the most common negative word, and win is the most common positive word."
+
 tidy_bbc_wc |>
   inner_join(bing_sentiments) |>
   count(sentiment, word, sort = TRUE) |>

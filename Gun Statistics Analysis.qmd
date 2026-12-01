@@ -49,9 +49,9 @@ polisci_data <- as_tibble(poliscidata::states) |>
 
 # Introduction
 
-Throughout this geographic analysis, I will explore state level data about gun usage and regulation. The data that will be used is compiled into the R package, poliscidata. The data set the will be used from this package is states, which contains 135 variables, but for the purposes of this project, only three will be used, including the state name. 
+Throughout this geographic analysis, I will explore state-level data about gun usage and regulation. The data that will be used is compiled into the R package poliscidata. The dataset that will be used from this package is states, which contains 135 variables, but for the purposes of this project, only three will be used, including the state name. 
 
-For the mapping, two data sets, sf and state map_data will be used. The map_data will be used for static plots and sf will be used for the interactive plots. These are different methods to create state mondels to visualize data.
+For the mapping, two datasets, sf and state map_data, will be used. The map_data will be used for static plots, and sf will be used for the interactive plots. These are different methods for creating state models to visualize data.
 
 ```{r}
 #| include: FALSE
@@ -116,7 +116,7 @@ polisci_sf <- polisci_sf |>
 
 # Gun Murder Rate
 
-To understand rates of gun violence, I will examine the rate of murder inflicted from guns using state level data.
+To understand rates of gun violence, I will examine the rate of murder inflicted by guns using state-level data.
 
 ## Static Plot
 
@@ -124,7 +124,8 @@ To understand rates of gun violence, I will examine the rate of murder inflicted
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "Figure 1: Plot of the US with the murder rate for each state. The data was complied into the R package, polisci data. The specific dataset used was states and the variable int his plot is gun_murder10. This variable indicated the number of people murdered by guns per 100,000 people in 2010. Darker States indicate a higher gun murder rate and lighter states have a lower rate. Louisiana hass the highest gun murder rate of every contiguous US State."
+#| fig-cap: "Figure 1: Plot of the US with the murder rate for each state. The data were compiled into the R package, polisci data. The specific dataset used was states, and the variable in this plot is gun_murder10. This variable indicated the number of people murdered by guns per 100,000 people in 2010. Darker States indicate a higher gun murder rate, and lighter states have a lower rate. Louisiana has the highest gun murder rate of every contiguous U.S. state.”
+
 # use the polygon set for a static numeric plot
 
 polisci_polygon |>
@@ -142,7 +143,7 @@ polisci_polygon |>
 
 ```
 
-From the graph, the most noticeable state is Louisiana, which has the highest gun murder rate of 7.7. This means that 7.7 out of every 100,000 people were murdered by guns. Interestingly, the northern half of the US has a lower murder rate than states in the southern half of the United States. Minnesota has a gun murder rate of 1. The lowest number of gun deaths is Vermont with 0.3 deaths per 100,000 people. 
+From the graph, the most noticeable state is Louisiana, which has the highest gun murder rate of 7.7. This means that 7.7 out of every 100,000 people were murdered by guns. Interestingly, the northern half of the US has a lower murder rate than states in the southern half of the United States. Minnesota has a gun murder rate of 1. The lowest number of gun deaths is Vermont, with 0.3 deaths per 100,000 people.
 
 ## Interactive Plot
 
@@ -198,7 +199,7 @@ leaflet(polisci_sf) |>
 
 # Gun Regulation
 
-To explore the gun regulation in each state, I will examine how state gun regulations are ranked using the Brady Law Scale. The Brady Law Scale utilizes the Brady Handgun Prevention Act, which was enacted in 1993. These are baseline regulations for gun sales with requirements such as background checks. In this dataset, the statewide regulations are placed within thre categories, dictating how restrictuive the legistation is for buying a handgun.
+To explore gun regulation in each state, I will examine how state gun regulations were ranked using the Brady Law Scale. The Brady Law Scale utilizes the Brady Handgun Violence Prevention Act, which was enacted in 1993. These are baseline regulations for gun sales with requirements such as background checks. In this dataset, the statewide regulations are placed within three categories, dictating how restrictive the legislation is for buying a handgun.
 
 ## Static Plot
 
@@ -206,7 +207,7 @@ To explore the gun regulation in each state, I will examine how state gun regula
 #| echo: false
 #| message: false
 #| warning: false
-#| fig-cap: "Figure 3: This visualization is a static plot showing the restrictiveness of gun regulation in 2011 for each state.The data was complied into the R package, poliscidata. The specific dataset used was states and the variable int his plot is gun_rank3. There are three categories: less, middle, or more restrictive. These indicate the amount of regulation the state has for the purchasing and selling of guns. The three larger categories are normalized from a ranking of all 50 US States. Minnesota has a middle restrictiveness level."
+#| fig-cap: "Figure 3: This visualization is a static plot showing the restrictiveness of gun regulation in 2011 for each state. The data were compiled into the R package poliscidata. The specific dataset used was states, and the variable in this plot is gun_rank3. There are three categories: less, middle, or more restrictive. These indicate the amount of regulation the state has for the purchasing and selling of guns. The three larger categories are normalized from a ranking of all 50 U.S. states. Minnesota has a middle restrictiveness level.”
 
 # use the polygon set for a static categorical plot
 polisci_polygon |>
@@ -224,7 +225,7 @@ polisci_polygon |>
 
 ```
 
-The data mapping clearly shows how much legislation there is to control the sale of guns. The majority of coastal states such as Washington and Connecticut have more restrictive policies, whereas states Kansas and New Mexico have comparatively less regulation. An exception to this would be Colorado, with more legislation. These findings seem consistent with the political leaning of the state. States that are well known for traditionally electing democratic candidates have more or middle restrictiveness levels. Traditionally conservative states have less restrictive laws.  
+The data mapping clearly shows how much legislation there is to control the sale of guns. The majority of coastal states, such as Washington and Connecticut, have more restrictive policies, whereas states like Kansas and New Mexico have comparatively less regulation. An exception to this would be Colorado, with more legislation. These findings seem consistent with the political leaning of the state. States that are well known for traditionally electing democratic candidates have more or middle restrictiveness levels. Traditionally conservative states have less restrictive laws.  
 
 ## Interactive Plot
 
@@ -286,7 +287,7 @@ leaflet(polisci_sf) |>
 
 # Final Thoughts
 
-Gun murder rates and gun regulation for each US state lends important information about differences in gun use and restriction for geographic areas. Interestingly, there does not seem to be a clear connection between the restrictiveness of gun legislation and the rate of murder. Though some states such Louisiana have high rates of murder and less gun buying restrictions, this is not true throughout all states. 
+Gun murder rates and gun regulation for each US state provide important information about differences in gun use and restrictions for geographic areas. Interestingly, there does not seem to be a clear connection between the restrictiveness of gun legislation and the rate of murder. Though some states, such as Louisiana, have high rates of murder and fewer gun-buying restrictions, this is not true throughout all states. 
 
 
 ## Resources
